@@ -2,7 +2,7 @@ name: decode-icons
 on:
   workflow_dispatch:
   push:
-    paths: ["surge/**", "clash/**"]
+    paths: ["surge/**", "clash/**", "color/**"]
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 - <<'PYEOF'
           import base64, os
-          for sub in ("surge", "clash"):
+          for sub in ("surge", "clash", "color"):
               for f in os.listdir(sub):
                   p = os.path.join(sub, f)
                   data = open(p, "rb").read()
@@ -27,6 +27,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add surge clash
+          git add surge clash color
           git diff --cached --quiet || git commit -m "Decode icons to PNG"
           git push
