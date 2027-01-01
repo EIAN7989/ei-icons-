@@ -216,6 +216,34 @@
     {
       "name": "DE Color",
       "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/DE.png"
+    },
+    {
+      "name": "Netflix Color",
+      "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/Netflix.png"
+    },
+    {
+      "name": "Disney Color",
+      "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/Disney.png"
+    },
+    {
+      "name": "Twitter Color",
+      "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/Twitter.png"
+    },
+    {
+      "name": "GitHub Color",
+      "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/GitHub.png"
+    },
+    {
+      "name": "Steam Color",
+      "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/Steam.png"
+    },
+    {
+      "name": "Auto Color",
+      "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/Auto.png"
+    },
+    {
+      "name": "AdBlock Color",
+      "url": "https://raw.githubusercontent.com/EIAN7989/ei-icons-/%E4%B8%BB%E5%88%86%E6%94%AF/color/AdBlock.png"
     }
   ]
 }
