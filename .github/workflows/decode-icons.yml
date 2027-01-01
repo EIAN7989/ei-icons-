@@ -2,7 +2,7 @@ name: decode-icons
 on:
   workflow_dispatch:
   push:
-    paths: ["surge/**", "clash/**", "color/**"]
+    paths: ["surge/**", "clash/**", "color/**", "grey/**"]
 permissions:
   contents: write
 jobs:
@@ -10,23 +10,25 @@ jobs:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Decode base64 icons
-        run: |
-          python3 - <<'PYEOF'
-          import base64, os
-          for sub in ("surge", "clash", "color"):
-              for f in os.listdir(sub):
-                  p = os.path.join(sub, f)
-                  data = open(p, "rb").read()
-                  if data[:5] == b"iVBOR":
-                      open(p, "wb").write(base64.b64decode(data))
-                      print("decoded", p)
-          PYEOF
-      - name: Commit decoded icons
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add surge clash color
-          git diff --cached --quiet || git commit -m "Decode icons to PNG"
-          git push
+    - uses: actions/checkout@v4
+    - name: Decode base64 icons
+      run: |
+        python3 - <<'PYEOF'
+        import base64, os
+        for sub in ("surge", "clash", "color", "grey"):
+          if not os.path.isdir(sub):
+            continue
+          for f in os.listdir(sub):
+            p = os.path.join(sub, f)
+            data = open(p, "rb").read()
+            if data[:5] == b"iVBOR":
+              open(p, "wb").write(base64.b64decode(data))
+              print("decoded", p)
+        PYEOF
+    - name: Commit decoded icons
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add surge clash color grey
+        git diff --cached --quiet || git commit -m "Decode icons to PNG"
+        git push
